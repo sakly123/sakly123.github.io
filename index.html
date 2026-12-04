@@ -100,7 +100,19 @@ nav ul a:hover{text-decoration:underline wavy var(--tom)}
 <style>
 .intro{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .intro p{margin:0 0 14px;max-width:62ch}
-.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none}
+.side{display:grid;gap:22px;justify-items:center}
+.badge{position:relative;width:min(280px,100%);margin-top:34px;background:#fffdf6;color:#14213d;border:3px solid var(--line);border-radius:20px;padding:22px 18px 16px;text-align:center;box-shadow:7px 7px 0 var(--tom);transform:rotate(-3deg);transform-origin:50% -34px;cursor:pointer}
+.badge:hover{animation:swing 1.2s ease-in-out}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}30%{transform:rotate(5deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(1deg)}}
+.badge::before{content:"";position:absolute;left:50%;top:-37px;width:26px;height:40px;transform:translateX(-50%);background:repeating-linear-gradient(-45deg,#ffd23f 0 6px,#14213d 6px 12px);border:3px solid var(--line);border-radius:6px 6px 0 0}
+.badge::after{content:"";position:absolute;left:50%;top:9px;width:44px;height:8px;transform:translateX(-50%);border-radius:8px;background:var(--bg);border:2px solid #14213d}
+.badge .bh{display:block;font-weight:800;font-size:13px;color:#4a5878;margin:6px 0 10px}
+.badge img{display:block;width:150px;height:150px;margin:0 auto 12px;border-radius:50%;object-fit:cover;object-position:50% 28%;border:4px solid #14213d;box-shadow:0 0 0 5px var(--cy);background:#e9eef8}
+.badge strong{display:block;font:800 26px "Baloo 2",sans-serif}
+.badge .role{display:block;font-weight:700;font-size:15px;color:#4a5878}
+.badge .ok{display:inline-block;margin-top:10px;padding:4px 12px;border-radius:999px;background:#1f9d55;color:#fff;font-weight:800;font-size:14px}
+.badge .bars{height:26px;margin-top:12px;background:repeating-linear-gradient(90deg,#14213d 0 2px,transparent 2px 5px,#14213d 5px 9px,transparent 9px 11px,#14213d 11px 12px,transparent 12px 16px)}
+.facts{display:grid;gap:12px;margin:0;padding:0;list-style:none;width:100%}
 .facts li{background:var(--card);border:3px solid var(--line);border-radius:18px;padding:14px 18px;box-shadow:5px 5px 0 var(--sun)}
 .facts strong{display:block;font:800 22px "Baloo 2",sans-serif}
 @media(max-width:760px){.intro{grid-template-columns:minmax(0,1fr)}}
@@ -113,11 +125,21 @@ nav ul a:hover{text-decoration:underline wavy var(--tom)}
       <p data-i="a2">I like work where security is built in from the first commit: Keycloak and OIDC for identity, a BFF so tokens never touch the browser, and pipelines that scan code and containers before anything ships.</p>
       <p data-i="a3">Try the island above: click the robot for a joke, click the malware to squash it. Byte will follow you down the page.</p>
     </div>
+    <div class="side">
+    <div class="badge" id="badge" role="button" tabindex="0" aria-label="Ahlem's security badge">
+      <span class="bh" data-i="bh">Security HQ staff badge</span>
+      <img src="Gemini_Generated_Image_v3hwivv3hwivv3hw.png" alt="Photo of Ahlem Sakly" width="150" height="150" loading="lazy">
+      <strong>Ahlem Sakly</strong>
+      <span class="role" data-i="brole">Cloud security engineer in training</span>
+      <span class="ok" data-i="bok">✔ Access granted</span>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
     <ul class="facts">
       <li><strong data-i="f1h">2nd place</strong><span data-i="f1">Mini CTF, Polytech Sousse (SecuriNets EPS)</span></li>
       <li><strong data-i="f2h">22 attack sheets</strong><span data-i="f2">MITRE ATT&amp;CK awareness platform built during my INSIMPLO internship</span></li>
       <li><strong data-i="f3h">3 languages</strong><span data-i="f3">Arabic, French and English</span></li>
     </ul>
+    </div>
   </div>
 </section>
 
@@ -340,7 +362,7 @@ const FR={
  a1:"Je suis en 5e année d'ingénierie informatique, spécialité cloud computing et cybersécurité. Mon après-midi idéal : Burp Suite, un formulaire de connexion suspect et une tasse de thé.",
  a2:"J'aime quand la sécurité est là dès le premier commit : Keycloak et OIDC pour l'identité, un BFF pour que les tokens ne touchent jamais le navigateur, et des pipelines qui scannent le code et les conteneurs avant chaque mise en prod.",
  a3:"Essaie l'île au-dessus : clique sur le robot pour une blague, sur les malwares pour les écraser. Byte te suivra pendant que tu descends la page.",
- f1h:'2e place',f1:'Mini CTF, Polytech Sousse (SecuriNets EPS)',f2h:"22 fiches d'attaque",f2:'Plateforme de sensibilisation MITRE ATT&amp;CK créée pendant mon stage chez INSIMPLO',f3h:'3 langues',f3:'Arabe, français et anglais',
+ f1h:'2e place',f1:'Mini CTF, Polytech Sousse (SecuriNets EPS)',f2h:"22 fiches d'attaque",f2:'Plateforme de sensibilisation MITRE ATT&amp;CK créée pendant mon stage chez INSIMPLO',f3h:'3 langues',bh:'Badge du personnel du QG',brole:'Ingénieure sécurité cloud en formation',bok:'✔ Accès autorisé',f3:'Arabe, français et anglais',
  jH:'Mon parcours',j1d:'Juil. – août 2026',j1h:'Stagiaire cybersécurité, INSIMPLO',j1:"Test d'intrusion d'une vraie application web avec Kali Linux et Burp Suite : reconnaissance, tests d'authentification, failles d'injection et revue du pipeline CI/CD. Cartographie d'attaques et de malwares avec MITRE ATT&amp;CK, et une plateforme de sensibilisation de 22 fiches d'attaque.",
  j2d:'Juil. 2025',j2h:'Stagiaire développeuse full-stack, SAMPRINT',j2:"Plateforme qui digitalise les services de sérigraphie et la gestion de l'entreprise, avec Angular, Spring Boot et MySQL.",
  j3h:"Diplôme d'ingénieur, ESPRIM Monastir",j3:'Génie informatique, option cloud computing et cybersécurité.',
@@ -616,6 +638,9 @@ const sio=new IntersectionObserver(es=>{for(const e of es){if(!e.isIntersecting)
 
 const heroCheck=()=>buddyEl.classList.toggle('on',stage.getBoundingClientRect().bottom<innerHeight*.55);
 addEventListener('scroll',heroCheck,{passive:true});addEventListener('resize',heroCheck);heroCheck();
+
+const badgeEl=$('badge');const badgeHit=()=>{bsay(L('Identity verified via Keycloak. Welcome back, boss!','Identité vérifiée via Keycloak. Bon retour, cheffe !'));toast(L('Badge scanned: access granted','Badge scanné : accès autorisé'))};
+badgeEl.addEventListener('click',badgeHit);badgeEl.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();badgeHit()}});
 
 /* ================= arcade: tabs ================= */
 const tabs=[...document.querySelectorAll('[role=tab]')];
